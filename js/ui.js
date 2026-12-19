@@ -373,4 +373,4 @@ buildGrid();
 buildPatternButtons();
 syncControls();
 wire();
-setStatus('Space plays and stops. 1 to 4 switch patterns.');
+setStatus('Pattern A is loaded as a starting point.');
