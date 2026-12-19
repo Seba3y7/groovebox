@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Groovebox - a drum machine in the browser</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="title">
+      <h1>Groovebox</h1>
+      <p class="tagline">A drum machine that runs in the browser. Four patterns, sixteen steps, no samples: every sound is built from oscillators and noise.</p>
+    </div>
+
+    <div class="transport">
+      <button id="play" class="play" type="button">Play</button>
+
+      <div class="field">
+        <label for="bpm">BPM</label>
+        <input id="bpm" type="number" min="40" max="220" step="1" value="100">
+      </div>
+
+      <div class="field">
+        <label for="swing">Swing</label>
+        <input id="swing" type="range" min="0" max="50" step="1" value="10">
+        <output id="swing-value">10%</output>
+      </div>
+
+      <div class="field patterns">
+        <span class="label">Pattern</span>
+        <div id="patterns" class="pattern-buttons"></div>
+      </div>
+
+      <div class="field buttons">
+        <button id="copy" class="ghost" type="button">Copy to next</button>
+        <button id="clear" class="ghost" type="button">Clear</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div id="sequencer" class="sequencer"></div>
+
+    <div class="bottom">
+      <div class="field">
+        <label for="master">Master</label>
+        <input id="master" type="range" min="0" max="100" step="1" value="80">
+      </div>
+      <div class="field buttons">
+        <button id="export-wav" type="button">Download WAV</button>
+        <button id="export-json" class="ghost" type="button">Save project</button>
+        <button id="import-json" class="ghost" type="button">Load project</button>
+        <input id="file" type="file" accept="application/json,.json" hidden>
+      </div>
+    </div>
+
+    <p class="hint">Space plays and stops. Keys 1 to 4 switch patterns. Q W E R T Y play the six sounds. Your work is saved in this browser as you go.</p>
+    <p id="status" class="status" role="status"></p>
+  </main>
+
+  <script type="module" src="js/ui.js"></script>
+</body>
+</html>
