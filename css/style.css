@@ -140,6 +140,11 @@ main { max-width: 1120px; margin: 18px auto 0; }
 
 .row.ruler { padding-bottom: 6px; }
 
+.row.ruler .name, .row.ruler .mute, .row.ruler .level {
+  background: none;
+  border: 0;
+}
+
 .row.ruler .tick {
   font-size: 10px;
   color: #5c6478;
@@ -220,6 +225,20 @@ main { max-width: 1120px; margin: 18px auto 0; }
 }
 
 .bottom .field.buttons { margin-left: auto; }
+
+.bottom button {
+  padding: 9px 14px;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.bottom button:hover { border-color: var(--accent); color: var(--accent); }
+
+#export-wav { color: var(--accent); border-color: var(--accent); }
 
 button:disabled { opacity: 0.5; cursor: progress; }
 
